@@ -1,1 +1,5 @@
-/r/:code /r/index.html 200
+# Serve the invite page at its clean URL (midman.app/r/<code>); the page reads
+# the code from the path. The target must be the page's canonical path: a
+# target of /r/index.html is answered with a 308 to /r/, which drops the code.
+/r/:code /r/ 200
+/r/:code/ /r/ 200
