@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Middleman</title>
+    <script>
+      // Static hosts serve this page for any path they don't have. Invite links
+      // (/r/<code>) go to the invite page; everything else goes home.
+      (function () {
+        var match = location.pathname.match(/^\/r\/([^\/]+)\/?$/);
+        if (match && match[1] !== "index.html") {
+          location.replace("/r/?code=" + encodeURIComponent(decodeURIComponentSafe(match[1])));
+        } else {
+          location.replace("/");
+        }
+        function decodeURIComponentSafe(value) {
+          try {
+            return decodeURIComponent(value);
+          } catch (e) {
+            return value;
+          }
+        }
+      })();
+    </script>
+    <style>
+      body {
+        background: #01032d;
+        color: #fff;
+        font-family: Inter, system-ui, sans-serif;
+        display: flex;
+        min-height: 100vh;
+        align-items: center;
+        justify-content: center;
+      }
+      a {
+        color: #05ecf4;
+      }
+    </style>
+  </head>
+  <body>
+    <p>Taking you to <a href="/">Middleman</a>…</p>
+  </body>
+</html>
