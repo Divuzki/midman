@@ -262,13 +262,15 @@
 
     <script>
       (function () {
-        // Fill these in when the app is live in the stores. A button stays
-        // hidden while its link is empty.
+        // A button stays hidden while its link is empty; with neither set,
+        // the page says download links are coming soon.
         var API_BASE = "https://api.midman.app";
         var APP_STORE_URL = "";
         // Must be the Play listing (play.google.com/store/apps/details?id=...)
-        // for the code to reach the app through the install referrer.
-        var PLAY_STORE_URL = "";
+        // for the code to reach the app through the install referrer. While
+        // the app is in closed testing, only opted-in testers can install it.
+        var PLAY_STORE_URL =
+          "https://play.google.com/store/apps/details?id=app.midman.middleman";
 
         var CODE_RE = /^[A-Za-z0-9]{4,20}$/;
         var LOOKUP_TIMEOUT_MS = 6000;
